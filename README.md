@@ -15,21 +15,18 @@ contains no game code or assets: icons and text are read from your own installed
 
 ## Requirements
 
-- Windows 10 or 11, and the Steam version of Melvor Idle 2.
-- The [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0) to build it. It includes the
-  desktop runtime the program needs.
+- Windows 10 or 11 (64-bit), and the Steam version of Melvor Idle 2.
 
 ## Setup
 
-### 1. Build it
+### 1. Get the program
 
-In a terminal, in the folder you cloned this into:
+Download `MelvorLevelUps.exe` from the
+[latest release](https://github.com/mrgnomnom/melvor-levelups/releases/latest) and put it in a
+folder where it can stay, for example `C:\Games\MelvorLevelUps`. Nothing else needs installing.
 
-```
-dotnet publish src -c Release -r win-x64 --self-contained false -p:PublishSingleFile=true -o publish
-```
-
-This creates `publish\MelvorLevelUps.exe`.
+The file isn't signed, so Windows may warn about it when it first runs; choose **More info**, then
+**Run anyway**. If you would rather build it yourself, see [Development](#development).
 
 ### 2. Make a Discord webhook
 
@@ -49,10 +46,10 @@ setx MELVOR_LEVELUPS_WEBHOOK_URL "https://discord.com/api/webhooks/..."
 
 ### 4. Check it works
 
-Start the game, then run:
+Start the game, then, in a terminal opened in the program's folder, run:
 
 ```
-publish\MelvorLevelUps.exe --test-post
+MelvorLevelUps.exe --test-post
 ```
 
 A test message should appear in the channel, with a screenshot and one sample card of each kind.
@@ -61,11 +58,10 @@ Nothing is printed in the terminal; if no message arrives, see [Troubleshooting]
 ### 5. Start it with the game
 
 In Steam, right-click Melvor Idle 2, choose **Properties**, and set **Launch Options** to the full
-path of the program, in quotes, followed by `%command%`. For example, if you cloned into
-`C:\Games\melvor-levelups`:
+path of the program, in quotes, followed by `%command%`. For example:
 
 ```
-"C:\Games\melvor-levelups\publish\MelvorLevelUps.exe" %command%
+"C:\Games\MelvorLevelUps\MelvorLevelUps.exe" %command%
 ```
 
 That's it. From now on Steam starts this program, and it starts the game. It has no window, watches
@@ -113,12 +109,18 @@ Other options:
 
 ## Development
 
+Building needs the [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0).
+
 ```
 dotnet test tests
+dotnet publish src -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -p:EnableCompressionInSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -o publish
 ```
 
-The published program is locked while the game runs, because Steam started it. To rebuild during a
-session, rename `publish\MelvorLevelUps.exe` first; the new build is used from the next launch.
+This creates `publish\MelvorLevelUps.exe`, the same single file a release carries. Release builds
+have no debug symbols, so the file doesn't record the folder it was built in.
+
+The program is locked while the game runs, because Steam started it. To replace it during a
+session, rename the old file first; the new one is used from the next launch.
 
 ## What can break
 

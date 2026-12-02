@@ -11,6 +11,13 @@
     <RootNamespace>MelvorLevelUps</RootNamespace>
   </PropertyGroup>
 
+  <!-- Debug symbols record the folder the build ran in; a build that gets shared must not. -->
+  <PropertyGroup Condition="'$(Configuration)' == 'Release'">
+    <DebugType>none</DebugType>
+    <DebugSymbols>false</DebugSymbols>
+    <PathMap>$(MSBuildProjectDirectory)=/src</PathMap>
+  </PropertyGroup>
+
   <ItemGroup>
     <InternalsVisibleTo Include="MelvorLevelUps.Tests" />
   </ItemGroup>
