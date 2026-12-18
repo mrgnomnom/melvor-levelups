@@ -63,6 +63,37 @@ public class LevelUpsTests
         Assert.Empty(LevelUps.Between(before, after));
     }
 
+    [Theory]
+    [InlineData(9, 10)]
+    [InlineData(29, 30)]
+    [InlineData(98, 99)]
+    [InlineData(99, 100)]
+    [InlineData(119, 120)]
+    public void Reaching_a_multiple_of_10_or_99_is_a_milestone(int from, int to)
+    {
+        Assert.True(new LevelUp("MelvorBase:Fishing", from, to).IsMilestone);
+    }
+
+    [Theory]
+    [InlineData(28, 31)]
+    [InlineData(97, 100)]
+    [InlineData(91, 99)]
+    public void Passing_a_multiple_of_10_or_99_in_one_go_is_a_milestone(int from, int to)
+    {
+        Assert.True(new LevelUp("MelvorBase:Fishing", from, to).IsMilestone);
+    }
+
+    [Theory]
+    [InlineData(1, 2)]
+    [InlineData(10, 11)]
+    [InlineData(30, 39)]
+    [InlineData(90, 98)]
+    [InlineData(100, 109)]
+    public void A_level_up_between_milestones_is_not_one(int from, int to)
+    {
+        Assert.False(new LevelUp("MelvorBase:Fishing", from, to).IsMilestone);
+    }
+
     [Fact]
     public void An_item_not_found_before_is_new()
     {

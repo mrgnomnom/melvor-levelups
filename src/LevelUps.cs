@@ -52,7 +52,12 @@ internal static class QuestsCompleted
             .ToList();
 }
 
-internal sealed record LevelUp(string Skill, int From, int To);
+internal sealed record LevelUp(string Skill, int From, int To)
+{
+    /// <summary>Whether this reached or passed a level worth a screenshot: a multiple of 10, or
+    /// 99. Passing counts because several levels can arrive in one save, after time away.</summary>
+    public bool IsMilestone => To / 10 > From / 10 || (From < 99 && To >= 99);
+}
 
 internal static class LevelUps
 {

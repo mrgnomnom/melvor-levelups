@@ -159,7 +159,7 @@ internal static class Program
                             MasteryRanks: Uncarded(ranks, cards),
                             QuestsCompleted: Uncarded(quests, cards),
                             NewItems: Uncarded(newItems, cards));
-                        await AnnounceAsync(config, http, Announcement.Text(save.Character, text), levelUps.Count > 0, cards);
+                        await AnnounceAsync(config, http, Announcement.Text(save.Character, text), levelUps.Any(levelUp => levelUp.IsMilestone), cards);
                     }
                 }
                 else
@@ -196,7 +196,7 @@ internal static class Program
     private static async Task AnnounceAsync(
         Config config, HttpClient http, string text, bool withScreenshot, IReadOnlyList<Card> cards)
     {
-        // The screenshot is for level-ups; ranks, quests and items are shown by their cards.
+        // The screenshot is for milestone level-ups; ranks, quests and items are shown by their cards.
         byte[]? screenshot = withScreenshot ? ScreenshotIfPossible() : null;
 
         try
@@ -214,7 +214,7 @@ internal static class Program
     // for a level-up, and one card of each kind.
     private static async Task<int> TestPostAsync(Config config, HttpClient http, InstalledGame game)
     {
-        const string text = "Test post from Melvor Level-Ups. A level-up comes with a screenshot like this one; a new item, a completed quest and a new mastery rank each come with a card like these.";
+        const string text = "Test post from Melvor Level-Ups. A level-up to a multiple of 10, or to 99, comes with a screenshot like this one; a new item, a completed quest and a new mastery rank each come with a card like these.";
         IReadOnlyList<Card> cards = await NewestSaveAsync(config) is { } save ? game.SampleCards(save) : [];
 
         try

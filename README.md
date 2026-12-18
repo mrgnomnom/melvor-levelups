@@ -2,7 +2,7 @@
 
 Posts your Melvor Idle 2 progress to a Discord channel:
 
-- **Level-ups**, with a screenshot of the game window.
+- **Level-ups**, with a screenshot of the game window when the level is a multiple of 10, or 99.
 - **New items**, the first time you find each one, as a card with the item's icon and tooltip.
 - **Completed quests**, as a card with the quest's description and rewards.
 - **New Mastery Guild ranks**, as a card with the skill's icon and the bonus the rank unlocks.
@@ -74,7 +74,9 @@ To remove it, clear the Launch Options box.
 
 - A post arrives up to about 12 seconds after the event: the game rewrites its save every 10
   seconds, and this checks it every 2.
-- The level-up screenshot is therefore a little late, and usually misses the level-up popup.
+- Every level-up is announced, but only a milestone gets a screenshot: a level that is a multiple
+  of 10, or 99. Several levels gained at once count if they pass one.
+- The screenshot is therefore a little late, and usually misses the level-up popup.
 - The screenshot is taken from the game window itself, so other windows in front of it never
   appear. A minimized game can't be captured; the level-up is then posted without a picture.
 - Progress made while you were away is announced when you next open the game, in one message.
